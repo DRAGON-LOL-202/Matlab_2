@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MATLAB: الدليل الشامل والقوالب الخمسة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
+:root{
+  --bg:#f3e9d7;--s:#fbf6ec;--s2:#ecdfc6;--s3:#e2d1b2;
+  --bd:#d6c2a0;--ac:#7a5a2e;--ac2:#5e431e;
+  --ok:#2d6a4f;--ok-bg:rgba(45,106,79,.12);
+  --warn:#9a5b13;--warn-bg:rgba(154,91,19,.1);
+  --tx:#3d2f1c;--mu:#6e5b41;
+  --code-bg:#ebe0cb;--code-tx:#2c2114;--ex-tx:#5e431e;
+  --sh:0 4px 18px rgba(122,90,46,.1)
+}
+body.dark{
+  --bg:#1f1a13;--s:#2a241b;--s2:#352d22;--s3:#433829;
+  --bd:#5a4c35;--ac:#d9bd8a;--ac2:#c4a166;
+  --ok:#74c69d;--ok-bg:rgba(116,198,157,.14);
+  --warn:#f0c37e;--warn-bg:rgba(240,195,126,.1);
+  --tx:#f5ecda;--mu:#cdbb9a;
+  --code-bg:#1a150f;--code-tx:#f5e6c8;--ex-tx:#d9bd8a;
+  --sh:0 10px 28px rgba(0,0,0,.45)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--tx);
+  font-family:'Cairo',Tahoma,sans-serif;
+  min-height:100vh;line-height:1.7;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+  transition:background .25s,color .25s
+}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation;transition:all .18s}
+.wrap{max-width:940px;margin:0 auto;padding:1rem 1rem 4.5rem}
+
+/* Top Bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:.6rem;flex-wrap:wrap}
+.stat-chip{font-size:12.5px;font-weight:700;color:var(--ok);background:var(--s);border:1px solid var(--bd);padding:5px 13px;border-radius:11px;box-shadow:var(--sh)}
+.tbtn{padding:6px 13px;border-radius:11px;border:1px solid var(--bd);background:var(--s);color:var(--ac);font-weight:700;font-size:12.5px;box-shadow:var(--sh)}
+.tbtn:hover{border-color:var(--ac);background:var(--s2)}
+
+/* Header */
+header{text-align:center;padding:.5rem 0 1.1rem}
+.badge{display:inline-block;background:var(--s2);border:1px solid var(--bd);color:var(--ac);font-size:12px;font-weight:700;padding:3px 14px;border-radius:30px;margin-bottom:.45rem}
+h1{font-size:clamp(1.4rem,4.5vw,2.15rem);font-weight:900;color:var(--tx);line-height:1.3}
+header p{color:var(--mu);font-size:13.5px;margin-top:.25rem}
+
+/* Tabs */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:5px;margin-bottom:1.25rem;box-shadow:var(--sh)}
+.tab{padding:10px 8px;border:none;border-radius:11px;background:transparent;color:var(--mu);font-weight:700;font-size:13px}
+.tab:hover{color:var(--tx);background:var(--s2)}
+.tab.on{background:var(--ac);color:var(--bg);box-shadow:0 3px 10px rgba(122,90,46,.22)}
+.hide{display:none}
+
+/* Cards */
+.card{background:var(--s);border:1px solid var(--bd);border-radius:18px;padding:1.2rem;margin-bottom:1.1rem;box-shadow:var(--sh)}
+.card.mastered{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok), var(--sh)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:.65rem}
+.badges{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.num{background:var(--s2);color:var(--ac);border:1px solid var(--bd);font-size:12px;font-weight:800;padding:2px 11px;border-radius:9px;font-family:'JetBrains Mono',monospace}
+.tag{font-size:11.5px;color:var(--mu);background:var(--bg);border:1px solid var(--bd);padding:2px 10px;border-radius:9px;font-weight:700}
+.ctitle{font-size:1.08rem;font-weight:800;margin-bottom:.3rem;color:var(--tx)}
+.cdesc{font-size:13.5px;color:var(--mu);margin-bottom:.85rem}
+.sec-h{font-size:1.15rem;font-weight:900;color:var(--ac);margin:1.2rem 0 .6rem;padding-right:8px;border-right:4px solid var(--ac)}
+
+/* Bilingual problem box */
+.qbox{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.75rem .95rem;margin-bottom:.75rem}
+.qbox h3{font-size:.98rem;font-weight:800;margin-bottom:.25rem;color:var(--tx)}
+.qbox p{font-size:13.5px;color:var(--mu);line-height:1.65}
+
+/* Search bar */
+.search-wrap{margin-bottom:1rem}
+.search-in{width:100%;padding:10px 15px;border-radius:13px;border:1px solid var(--bd);background:var(--s);color:var(--tx);font-size:14px;outline:none;box-shadow:var(--sh)}
+.search-in:focus{border-color:var(--ac)}
+.search-in::placeholder{color:var(--mu)}
+
+/* Basic Codes Table */
+.bc-list{display:flex;flex-direction:column;gap:7px}
+.bc-row{display:grid;grid-template-columns:185px 1fr 215px auto;gap:9px;align-items:center;background:var(--s2);border:1px solid var(--bd);border-radius:11px;padding:8px 11px}
+.bc-cmd{direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--ac);background:var(--s);border:1px solid var(--bd);padding:6px 9px;border-radius:8px;overflow-x:auto}
+.bc-desc{font-size:13px;color:var(--tx);font-weight:600}
+.bc-ex{direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:11.8px;color:var(--ex-tx);background:var(--code-bg);padding:6px 9px;border-radius:8px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+
+/* Cheat sheet rows */
+.cs-list{display:flex;flex-direction:column;gap:7px;margin-bottom:.9rem}
+.cs-row{display:grid;grid-template-columns:1.25fr 1fr;gap:9px;align-items:center;background:var(--s2);border:1px solid var(--bd);border-radius:11px;padding:8px 11px}
+.cs-code{direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:var(--code-tx);background:var(--code-bg);border:1px solid var(--bd);padding:7px 10px;border-radius:8px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.cs-hint{font-size:13px;color:var(--tx);font-weight:600}
+.traps{background:var(--warn-bg);border:1px solid var(--bd);border-right:4px solid var(--warn);border-radius:11px;padding:.7rem .95rem}
+.traps h4{color:var(--warn);font-size:13px;font-weight:800;margin-bottom:.3rem}
+.traps ul{padding-right:1.1rem;font-size:13px;color:var(--tx)}
+.traps li{margin-bottom:.15rem}
+
+/* Pills & Buttons */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{padding:6px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--s);color:var(--mu);font-size:12.5px;font-weight:700}
+.pill.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.gbtns{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn{padding:5px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--s);color:var(--ac);font-size:12px;font-weight:700;white-space:nowrap}
+.sbtn:hover{border-color:var(--ac);background:var(--s2)}
+.sbtn.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+
+/* Line-by-line interactive rows */
+.lines{display:flex;flex-direction:column;gap:7px}
+.lrow{display:grid;grid-template-columns:28px 1fr 1.15fr auto;gap:8px;align-items:center;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:7px 10px}
+.lrow.shown{border-color:var(--ac)}
+.lnum{width:25px;height:25px;border-radius:7px;background:var(--s);border:1px solid var(--bd);color:var(--ac);display:grid;place-items:center;font-size:11.5px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.lhint{font-size:13px;font-weight:600;color:var(--tx);line-height:1.45}
+.lcode-box{direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--code-bg);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;min-height:34px;display:flex;align-items:center;overflow-x:auto}
+.lcode-hidden{color:var(--mu);font-family:'Cairo',sans-serif;direction:rtl;font-size:12px;width:100%;text-align:center;user-select:none;opacity:.85}
+.lcode-text{color:var(--code-tx);font-weight:600;white-space:pre-wrap;word-break:break-word;width:100%}
+.rbtn{padding:5px 11px;border-radius:9px;border:1px solid var(--bd);background:var(--s);color:var(--ac);font-size:12px;font-weight:700;white-space:nowrap}
+.rbtn:hover{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.rbtn.is-open{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+
+/* Solved full code & output blocks */
+pre.full-code{
+  direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;
+  background:var(--code-bg);color:var(--code-tx);border:1px solid var(--bd);
+  border-radius:12px;padding:12px 14px;overflow-x:auto;line-height:1.65;margin-top:.5rem
+}
+.out-label{font-size:12.5px;font-weight:800;color:var(--ok);margin-top:.75rem;margin-bottom:.25rem}
+pre.out-box{
+  direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  background:var(--ok-bg);color:var(--tx);border:1px solid var(--bd);border-left:4px solid var(--ok);
+  border-radius:10px;padding:10px 13px;overflow-x:auto;line-height:1.6
+}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:.85rem;padding-top:.7rem;border-top:1px dashed var(--bd);flex-wrap:wrap}
+
+@media(max-width:780px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .cs-row,.bc-row{grid-template-columns:1fr;gap:6px}
+  .lrow{grid-template-columns:25px 1fr;gap:6px}
+  .lcode-box,.rbtn{grid-column:1 / -1}
+  .rbtn{width:100%;padding:7px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="stat-chip" id="progStat">✅ تم حفظ: 0 / 21 مسألة</div>
+    <div style="display:flex;gap:7px">
+      <button class="tbtn" onclick="resetMastery()">🔄 تصفير التقدم</button>
+      <button class="tbtn" onclick="document.body.classList.toggle('dark')">◐ فاتح / داكن</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="badge">⚡ MATLAB Worksheets 3 · 4 · 5</div>
+    <h1>برمجة تطبيقات الميكاترونكس: MATLAB</h1>
+    <p>الأكواد الأساسية + القوالب الخمسة + تدريب سطرًا بسطر + المسائل محلولة بالنواتج</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab on" onclick="switchTab('bc', this)">📖 الأكواد الأساسية</button>
+    <button class="tab" onclick="switchTab('cs', this)">📋 القوالب الخمسة</button>
+    <button class="tab" onclick="switchTab('tr', this)">🧠 تدريب المسائل</button>
+    <button class="tab" onclick="switchTab('sl', this)">📚 المسائل محلولة</button>
+  </div>
+
+  <!-- TAB 1: BASIC CODES -->
+  <div id="tab-bc">
+    <div class="search-wrap">
+      <input class="search-in" id="bcSearch" type="text" placeholder="🔍 ابحث عن أي أمر أو وظيفة (مثال: plot، sind، مصفوفة، لون، angle...)" oninput="renderBasicCodes()">
+    </div>
+    <div id="bcList"></div>
+  </div>
+
+  <!-- TAB 2: CHEAT SHEET (5 TEMPLATES) -->
+  <div id="tab-cs" class="hide"></div>
+
+  <!-- TAB 3: LINE BY LINE TRAINER -->
+  <div id="tab-tr" class="hide">
+    <div class="toolbar">
+      <div class="pills" id="trPills"></div>
+      <div class="gbtns">
+        <button class="sbtn" onclick="toggleAllGlobal(true)">👁️ إظهار كل الأكواد</button>
+        <button class="sbtn" onclick="toggleAllGlobal(false)">🙈 إخفاء كل الأكواد</button>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--mu);margin-bottom:.85rem">💡 حاول تذكّر السطر أو كتابته من التلميح، ثم اضغط على الزر للتأكد.</p>
+    <div id="probList"></div>
+  </div>
+
+  <!-- TAB 4: SOLVED QUESTIONS -->
+  <div id="tab-sl" class="hide">
+    <div class="toolbar">
+      <div class="pills" id="slPills"></div>
+      <div class="gbtns">
+        <button class="sbtn" id="slLangAll" onclick="toggleAllSolvedLang()">🌐 ترجمة كل الأسئلة للعربي</button>
+      </div>
+    </div>
+    <div id="solvedList"></div>
+  </div>
+</div>
+
+<script>
+const BASIC_CODES = [{"cat": "أوامر البيئة والتنظيف", "tag": "Environment", "items": [["clc", "مسح نافذة الأوامر (Command Window) فقط دون حذف المتغيرات", "clc;"], ["clear", "حذف جميع المتغيرات المخزّنة في الذاكرة (Workspace)", "clear;"], ["close all", "إغلاق جميع نوافذ الرسومات البيانية المفتوحة", "close all;"], [";", "الفاصلة المنقوطة في نهاية السطر تمنع عرض الناتج في نافذة الأوامر", "x = 5;"], ["%", "كتابة تعليق (Comment) من سطر واحد لا يُنفّذه MATLAB", "% speed in rpm"], ["ans", "المتغير الافتراضي الذي يخزّن فيه MATLAB الناتج إذا لم تُسنده لمتغير", ">> 5 + 5  % ans = 10"]]}, {"cat": "العمليات الحسابية والدوال الرياضية", "tag": "Math & Operators", "items": [["+  -  *  /  ^", "العمليات الحسابية القياسية (الأسبقية: الأقواس ← الأسس ← الضرب/القسمة ← الجمع/الطرح)", "10 + 6 * 4^2"], [".*  ./  .^", "العمليات العنصرية (Element-wise) — إلزامية عند الضرب أو القسمة أو الأس مع المتجهات!", "y = t.^2;  n = 1200./G;"], ["pi", "الثابت الرياضي π (3.14159...)", "omega = 2*pi*f;"], ["exp(x)", "حساب الدالة الأسّية e^x", "v = 12*(1 - exp(-t/2));"], ["sqrt(x)", "حساب الجذر التربيعي", "r = sqrt(16);"], ["e-3  /  e-6", "الصيغة العلمية للوحدات: ملي (m = 10^-3) وميكرو (µ = 10^-6)", "L = 85e-3;  C = 60e-6;"]]}, {"cat": "المتجهات والمصفوفات", "tag": "Vectors & Matrices", "items": [["[1 2 3]  أو  [1, 2, 3]", "إنشاء متجه صفي (Row Vector) بفصل العناصر بمسافة أو فاصلة", "t = [0 2 4 6];"], ["[1; 2; 3]", "إنشاء متجه عمودي (Column Vector) باستخدام الفاصلة المنقوطة بين الصفوف", "c = [1; 2; 3];"], ["start:step:end", "إنشاء متجه من البداية للنهاية بخطوة ثابتة", "t = 0:0.1:8;"], ["linspace(a, b, n)", "إنشاء n نقطة متساوية المسافة بين a و b", "linspace(3, 15, 5)"], ["v'", "الفاصلة العليا (Transpose) لقلب الصفوف إلى أعمدة والعكس", "col = row';"], ["ones(r, c) / zeros(r, c)", "إنشاء مصفوفة كلها وحايد أو أصفار بأبعاد r صفوف × c أعمدة", "M = ones(2, 4);"], ["size(M) / length(v)", "size تُرجع [صفوف, أعمدة]، و length تُرجع طول المتجه", "[r, c] = size(M);"], ["M(1, :) / M(:, 2)", "النقطتان تعنيان (الكل): الصف 1 كاملًا / العمود 2 كاملًا", "row1 = M(1, :);"], ["A \\ b", "حل نظام المعادلات الخطية AX = b", "X = A \\ b;"]]}, {"cat": "الزوايا والدوال المثلثية", "tag": "Trigonometry", "items": [["sin(x)  cos(x)  tan(x)", "الدوال المثلثية القياسية — تتعامل بالراديان (Radians) فقط", "y = cos(0.35*pi);"], ["sind(x)  cosd(x)  tand(x)", "الدوال المثلثية بالدرجات (Degrees) — لاحظ حرف d في النهاية", "s = sind(135);"], ["deg2rad(x)", "تحويل الزاوية من درجات إلى راديان", "rad = deg2rad(40);"], ["rad2deg(x)  أو  * 180/pi", "تحويل الزاوية من راديان إلى درجات", "deg = angle(Z)*180/pi;"]]}, {"cat": "الأعداد المركبة ودوائر AC", "tag": "Complex & RLC", "items": [["Z = a + 1j*b", "تعريف عدد مركب بالصيغة الديكارتية (يُفضل 1j لتجنب التداخل مع متغير j)", "Z1 = 6 + 1j*8;"], ["r * exp(1j * deg2rad(θ))", "كتابة عدد قطبي r∠θ° بصيغة أويلر (الزاوية داخل exp بالراديان)", "z1 = 5*exp(1j*deg2rad(40));"], ["real(Z) / imag(Z)", "استخراج الجزء الحقيقي والجزء التخيلي للعدد المركب", "r = real(Z); im = imag(Z);"], ["abs(Z)", "حساب مقدار (Magnitude) العدد المركب |Z|", "z = abs(Z);"], ["angle(Z)", "حساب زاوية الطور بالراديان (اضرب في 180/pi للدرجات)", "ph = angle(Z)*180/pi;"], ["conj(Z)", "حساب المرافق المركب (عكس إشارة الجزء التخيلي)", "conj(4 + 3j) % 4 - 3i"], ["XL و Xc و Z", "قوانين دوائر التوالي: XL = 2πfL | Xc = 1/(2πfC) | Z = R + (XL - Xc)*1j", "Z = R + (XL - Xc)*1j;"]]}, {"cat": "أوامر الرسم البياني 2D و 3D", "tag": "Plotting", "items": [["plot(x, y, 'style')", "رسم منحنى 2D (يشترط أن يكون لـ x و y نفس الطول تمامًا)", "plot(t, w, 'b-')"], ["hold on / hold off", "تثبيت الرسم الحالي لإضافة منحنيات أخرى فوقه ثم إنهاء التثبيت", "plot(u,x1); hold on; plot(u,x2); hold off;"], ["xlabel / ylabel / zlabel", "تسمية المحاور X و Y و Z", "xlabel('Time (s)');"], ["title('...')", "إضافة عنوان أعلى الرسم البياني", "title('Motor Speed');"], ["legend('A', 'B', 'Location', 'best')", "إضافة مفتاح الرسم بنفس ترتيب المنحنيات في أفضل مكان فارغ", "legend('Ref','Act','Location','best')"], ["grid on", "إظهار خطوط الشبكة الرئيسية على المحاور", "grid on;"], ["axis([x1 x2 y1 y2])", "تحديد حدود محور X من x1 إلى x2 ومحور Y من y1 إلى y2", "axis([0 10 0 200]);"], ["axis equal", "توحيد مقياس المحورين حتى لا تظهر الدوائر والمضلعات ممطوطة", "axis equal;"], ["subplot(rows, cols, idx)", "تقسيم النافذة إلى شبكة رسومات فرعية واختيار رقم الرسمة", "subplot(2, 1, 1);"], ["fill(x, y, 'c')", "رسم مضلع 2D مغلق ومملوء باللون c", "fill(x, y, 'r');"], ["text(x, y, 'txt')", "كتابة نص داخل الرسم عند الإحداثي (x, y)", "text(-0.25, 0, 'OCTAGON');"], ["plot3(x, y, z, 'style')", "رسم منحنى بارامتري ثلاثي الأبعاد (3D)", "plot3(x, y, z, 'r');"]]}, {"cat": "رموز الألوان والخطوط والعلامات في plot", "tag": "Line Specifiers", "items": [["الألوان (Colors)", "'b' أزرق | 'r' أحمر | 'g' أخضر | 'm' أرجواني | 'k' أسود | 'c' سماوي | 'y' أصفر", "plot(t, y, 'k')"], ["أنواع الخطوط (Lines)", "'-' متصل | '--' متقطع | ':' منقّط | '-.' شرطة-نقطة", "plot(t, y, '--')"], ["العلامات (Markers)", "'o' دائرة | 's' مربع | '*' نجمة | '+' زائد | '^' مثلث", "plot(t, y, '--ro')  % متقطع أحمر بدوائر"]]}];
+const CHEATSHEETS = [{"num": "القالب 1", "title": "الزوايا والأعداد المركبة (شيت 3: المسائل 1 – 4)", "tag": "Angles & Complex", "desc": "القاعدة الذهبية: الدوال العادية sin/cos/tan تتعامل بالراديان، وللدرجات نضيف حرف d في نهايتها (sind/cosd/tand). أما العدد القطبي r∠θ° فيُكتب بصيغة أويلر باستخدام exp.", "code": [["clc; clear;", "تنظيف الشاشة والذاكرة في بداية كل برنامج"], ["theta_rad = deg2rad(135);", "تحويل الزاوية من درجات إلى راديان"], ["s = sind(135);  c = cosd(135);  t = tand(58);", "حساب الدوال المثلثية لزاوية بالدرجات (حرف d)"], ["omega = 2 * pi * f_rev;", "تحويل السرعة من لفة/ثانية (rev/s) إلى rad/s"], ["Z1 = 6 + 1j*8;  Z2 = 4 - 1j*3;", "تعريف عدد مركب بصيغة x + jy (الأفضل 1j)"], ["z1 = 5 * exp(1j * deg2rad(40));", "كتابة عدد قطبي 5∠40° بصيغة أويلر (الزاوية بالراديان!)"], ["r = real(Z);  im = imag(Z);", "استخراج الجزء الحقيقي والجزء التخيلي"]], "traps": ["لا تكتب sin(42) إذا كانت الزاوية بالدرجات — اكتب sind(42).", "داخل exp(1j * ...) يجب أن تكون الزاوية بالراديان دائمًا باستخدام deg2rad()."]}, {"num": "القالب 2", "title": "دوائر التيار المتردد RL / RC / RLC (شيت 3: المسائل 5 – 7)", "tag": "AC Circuits", "desc": "الثلاث مسائل (5 و 6 و 7) هي نفس الكود تمامًا! في RL نجعل Xc=0، وفي RC نجعل XL=0، والباقي ثابت بالكامل.", "code": [["clc; clear;", "تنظيف الشاشة والذاكرة"], ["V = 240; F = 50; R = 7; L = 150e-3; C = 80e-6;", "تعريف المعطيات (m = e-3 للملي، µ = e-6 للميكرو)"], ["XL = 2 * pi * F * L", "حساب المفاعلة الحثية للملف (صفر في RC)"], ["Xc = 1 / (2 * pi * F * C)", "حساب المفاعلة السعوية للمكثف (صفر في RL)"], ["Z = R + (XL - Xc) * 1j", "المعاوقة الكلية: لـ RL فقط (R+XL*1j) | لـ RC فقط (R-Xc*1j)"], ["z = abs(Z)", "حساب مقدار المعاوقة |Z|"], ["I = V / z", "حساب مقدار التيار بقسمة الجهد على مقدار المعاوقة"], ["phase = angle(Z) * 180 / pi", "زاوية المعاوقة بالدرجات (وزاوية التيار phaseI = -phase)"]], "traps": ["إشارة الملف موجبة (+XL*1j) وإشارة المكثف سالبة (-Xc*1j).", "دالة angle(Z) تُرجع راديان دائمًا، لذا نضرب في 180/pi لتحويلها لدرجات، وزاوية التيار = -phase.", "انتبه للتحويلات: mH نضرب في e-3، و µF نضرب في e-6."]}, {"num": "القالب 3", "title": "رسم دالة واحدة 2D Plot (شيت 4: المسائل 1–4 و 7–9)", "tag": "Single 2D Plot", "desc": "سبع مسائل كاملة في شيت 4 تتبع نفس الخطوات الخمس بالحرف: تنظيف ← متجه الزمن ← المعادلة (مع النقطة!) ← plot ← التنسيق.", "code": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق أي رسومات سابقة"], ["t = 0:0.1:8;", "إنشاء متجه الزمن: البداية : الخطوة : النهاية (أو قيم جدول [...])"], ["y = -1.2 * t.^2 + 14 * t + 20;", "كتابة المعادلة مع وضع نقطة (.) قبل ^ أو / مع المتجهات"], ["plot(t, y, 'b-')", "رسم المنحنى وتحديد اللون ونوع الخط والعلامة"], ["xlabel('Time (s)'); ylabel('Output');", "تسمية المحور الأفقي X والمحور الرأسي Y"], ["title('Graph Title'); grid on;", "إضافة عنوان للرسم وإظهار خطوط الشبكة"]], "traps": ["فخ الامتحان الأشهر: نسيان النقطة في الأس أو القسمة على متجه! اكتب t.^2 و t.^3 و nin./G.", "رموز الألوان: b أزرق، r أحمر، g أخضر، m أرجواني، k أسود.", "رموز الخطوط والعلامات: - متصل، -- متقطع، o دائرة، s مربع."]}, {"num": "القالب 4", "title": "رسم دالتين على نفس الشكل (شيت 4: المسائل 5 و 6 و 10)", "tag": "Multi-Curve Plot", "desc": "عند مقارنة إشارتين أو نموذجين على نفس الرسم، لدينا طريقتان: إما داخل أمر plot واحد، أو باستخدام hold on و hold off، مع إضافة legend.", "code": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق الرسومات"], ["t = 0:0.005:1;", "تعريف متجه الزمن أو المدخلات"], ["y1 = 3 * sin(2*pi*t);  y2 = 3 * cos(2*pi*t);", "حساب الدالتين المطلوب مقارنتهما"], ["plot(t, y1, 'b-', t, y2, 'r--')", "الطريقة 1: رسم الدالتين معًا داخل أمر plot واحد"], ["% أو: plot(u,x1,'-bo'); hold on; plot(u,x2,'--rs'); hold off;", "الطريقة 2: تثبيت الرسم بـ hold on ثم إضافة الثاني ثم hold off"], ["legend('Signal 1', 'Signal 2', 'Location', 'best')", "إضافة مفتاح الرسم (بنفس ترتيب الدوال) في أفضل مكان فارغ"], ["xlabel('...'); ylabel('...'); title('...'); grid on;", "تسمية المحاور والعنوان والشبكة"]], "traps": ["ترتيب الأسماء داخل legend() يجب أن يطابق تمامًا ترتيب رسم المنحنيات.", "إضافة 'Location', 'best' تجعل MATLAB يضع مربع التوضيح تلقائيًا في مكان لا يغطي المنحنى."]}, {"num": "القالب 5", "title": "أوامر شيت 5 الأربعة (شيت 5: المسائل 1 – 4)", "tag": "Advanced Plots", "desc": "شيت 5 كله مبني على 4 أفكار جديدة فقط، كل مسألة تمثل فكرة واحدة واضحة:", "code": [["subplot(2, 1, 1);  plot(t, yA, 'm');", "تقسيم الشكل لصفين وعمود واحد، والاختيار للرسم رقم 1 (ثم 2)"], ["t = 0:2*pi/8:2*pi;  fill(cos(t), sin(t), 'r')", "رسم مضلع مغلق ومملوء باللون الأحمر (مثمّن منتظم)"], ["text(-0.25, 0, 'OCTAGON');  axis equal;", "كتابة نص عند إحداثيات محددة + توحيد مقياس المحاور"], ["x = 4*cos(t)-cos(4*t); y = 4*sin(t)-sin(4*t); plot(x,y,'b','LineWidth',1.5);", "رسم منحنى بارامتري بسُمك خط واضح"], ["plot3(x, y, z, 'r');  zlabel('Z');", "رسم منحنى ثلاثي الأبعاد (حلزوني) مع تسمية المحور Z"]], "traps": ["في subplot(rows, cols, index): الرقم الأول عدد الصفوف، الثاني عدد الأعمدة، الثالث رقم الرسمة الحالية.", "أمر axis equal ضروري مع الأشكال الهندسية (مثل المثمّن) حتى لا يظهر الشكل ممدودًا كبيضاوي.", "في الرسم ثلاثي الأبعاد لا تنسَ الرقم 3 في plot3 ولا تنسَ تسمية المحور الثالث بـ zlabel()."]}];
+const PROBLEMS = [{"ws": 3, "pno": 1, "num": "W3 - P1", "title": "Angle Conversion and Motor Speed", "title_ar": "تحويل الزاوية وسرعة المحرك", "prompt": "A DC motor encoder reports 135 degrees. Convert it to radians, calculate sin and cos using degree-based functions, and find the angular speed in rad/s for 18 rev/s.", "prompt_ar": "إنكودر محرك يقيس زاوية 135° والمحرك يدور بسرعة 18 لفة/ثانية. حوّل الزاوية لراديان، واحسب الجيب وجيب التمام بالدرجات، واحسب السرعة الزاوية ω بوحدة rad/s.", "out": "theta_rad = 2.3562\ns = 0.7071\nc = -0.7071\nomega = 113.0973", "lines": [["clc; clear;", "تنظيف نافذة الأوامر ومسح المتغيرات من الذاكرة"], ["theta_deg = 135;", "تخزين قيمة الزاوية بالدرجات (135)"], ["theta_rad = deg2rad(theta_deg)", "تحويل الزاوية من درجات إلى راديان"], ["s = sind(theta_deg)", "حساب جيب الزاوية بالدرجات (sin + d)"], ["c = cosd(theta_deg)", "حساب جيب تمام الزاوية بالدرجات (cos + d)"], ["f_rev = 18;", "تخزين سرعة الدوران باللفات في الثانية (18)"], ["omega = 2 * pi * f_rev", "حساب السرعة الزاوية بالراديان/ثانية (2πf)"]]}, {"ws": 3, "pno": 2, "num": "W3 - P2", "title": "Composite Trigonometric Expression", "title_ar": "تعبير مثلثي مركب (درجات وراديان)", "prompt": "Calculate B = tan(58°) cos(0.35π) + sin(42°) in MATLAB. Note the mix of degree and radian angles.", "prompt_ar": "احسب قيمة التعبير B = tan(58°)·cos(0.35π) + sin(42°) مع الانتباه لوجود زوايا بالدرجات وأخرى بالراديان.", "out": "B = 1.3957", "lines": [["clc; clear;", "تنظيف الشاشة والذاكرة"], ["theta1 = 58;", "تعريف الزاوية الأولى بالدرجات (58)"], ["theta2 = 0.35 * pi;", "تعريف الزاوية الثانية بالراديان (0.35π)"], ["theta3 = 42;", "تعريف الزاوية الثالثة بالدرجات (42)"], ["B = tand(theta1) * cos(theta2) + sind(theta3)", "حساب B: نستخدم tand و sind للدرجات، و cos للراديان"]]}, {"ws": 3, "pno": 3, "num": "W3 - P3", "title": "Complex Motor Impedance: Basic Operations", "title_ar": "العمليات الأساسية على المعاوقات المركبة", "prompt": "Given Z1 = 6 + j8 Ω and Z2 = 4 - j3 Ω, use MATLAB to calculate Z1 + Z2, Z1 × Z2, and Z1 / Z2.", "prompt_ar": "لدينا معاوقة Z1 = 6 + j8 ومعاوقة Z2 = 4 - j3. احسب مجموعهما، حاصل ضربهما، وحاصل قسمتهما.", "out": "Z_sum = 10.0000 + 5.0000i\nZ_product = 48.0000 + 14.0000i\nZ_ratio = 0.0000 + 2.0000i", "lines": [["clc; clear;", "تنظيف الشاشة والذاكرة"], ["Z1 = 6 + 1j*8;", "تعريف العدد المركب الأول Z1"], ["Z2 = 4 - 1j*3;", "تعريف العدد المركب الثاني Z2"], ["Z_sum = Z1 + Z2", "حساب وعرض ناتج الجمع"], ["Z_product = Z1 * Z2", "حساب وعرض ناتج الضرب"], ["Z_ratio = Z1 / Z2", "حساب وعرض ناتج القسمة"]]}, {"ws": 3, "pno": 4, "num": "W3 - P4", "title": "Complex Expression for an AC Sensor Model", "title_ar": "تعبير مركب بالصيغة القطبية (أويلر)", "prompt": "Given z1 = 5∠40°, z2 = 3∠-25° and z3 = 2 + j4, calculate Z = z1 + z2·z3, real(Z), and imag(Z). Use exp(j*theta).", "prompt_ar": "عرّف الأعداد القطبية بصيغة أويلر مع تحويل الزوايا لراديان، ثم احسب Z = z1 + z2·z3 واستخرج جزأها الحقيقي والتخيلي.", "out": "z1 = 3.8302 + 3.2139i\nz2 = 2.7189 - 1.2679i\nZ = 14.3395 + 11.5539i\nZ_real = 14.3395\nZ_imag = 11.5539", "lines": [["clc; clear;", "تنظيف الشاشة والذاكرة"], ["z1 = 5 * exp(1j * deg2rad(40))", "كتابة z1 = 5∠40° بصيغة أويلر مع تحويل 40° لراديان"], ["z2 = 3 * exp(1j * deg2rad(-25))", "كتابة z2 = 3∠-25° بصيغة أويلر مع تحويل -25° لراديان"], ["z3 = 2 + 1j*4;", "تعريف العدد المركب z3 بالصيغة الديكارتية"], ["Z = z1 + z2 * z3", "حساب وعرض القيمة الكلية Z"], ["Z_real = real(Z)", "استخراج الجزء الحقيقي من Z"], ["Z_imag = imag(Z)", "استخراج الجزء التخيلي من Z"]]}, {"ws": 3, "pno": 5, "num": "W3 - P5", "title": "Series RL Circuit", "title_ar": "دائرة RL على التوالي", "prompt": "V = 220 V, f = 60 Hz, R = 18 Ω, L = 85 mH. Calculate the inductive reactance, total impedance, current magnitude, and current phase angle.", "prompt_ar": "دائرة RL على التوالي بجهد 220 فولت وتردد 60 هرتز ومقاومة 18 أوم وملف 85 ملي هنري. احسب XL و Z والتيار وزاوية الطور.", "out": "XL = 32.0442\nZ = 18.0000 + 32.0442i\nz = 36.7537\nI = 5.9858\nphase = 60.6761\nphaseI = -60.6761", "lines": [["clc; clear;", "تنظيف الشاشة والذاكرة"], ["V = 220; F = 60;", "تعريف جهد المصدر والتردد"], ["R = 18; L = 85e-3;", "تعريف المقاومة والملف (تحويل 85 mH إلى هنري بضربها في 10^-3)"], ["XL = 2 * pi * F * L", "حساب المفاعلة الحثية للملف (2πfL)"], ["Z = R + XL * 1j", "حساب المعاوقة المركبة لدائرة RL (إشارة موجبة)"], ["z = abs(Z)", "حساب مقدار المعاوقة الكلية |Z|"], ["I = V / z", "حساب مقدار التيار المار في الدائرة (قانون أوم)"], ["phase = angle(Z) * 180 / pi", "زاوية المعاوقة بالدرجات"], ["phaseI = -phase", "زاوية التيار (عكس إشارة زاوية المعاوقة)"]]}, {"ws": 3, "pno": 6, "num": "W3 - P6", "title": "Series RC Circuit", "title_ar": "دائرة RC على التوالي", "prompt": "R = 32 Ω, C = 60 μF, V = 230 V, f = 50 Hz. Calculate the capacitive reactance, total impedance, current magnitude, and current phase angle.", "prompt_ar": "دائرة RC على التوالي بمقاومة 32 أوم ومكثف 60 ميكروفاراد وجهد 230 فولت وتردد 50 هرتز. احسب Xc و Z والتيار وزاوية الطور.", "out": "Xc = 53.0516\nZ = 32.0000 - 53.0516i\nz = 61.9554\nI = 3.7123\nphase = -58.9022\nphaseI = 58.9022", "lines": [["clc; clear;", "تنظيف الشاشة والذاكرة"], ["V = 230; F = 50;", "تعريف جهد المصدر والتردد"], ["R = 32; C = 60e-6;", "تعريف المقاومة والمكثف (تحويل 60 µF إلى فاراد بضربها في 10^-6)"], ["Xc = 1 / (2 * pi * F * C)", "حساب المفاعلة السعوية للمكثف (1 / 2πfC)"], ["Z = R - Xc * 1j", "حساب المعاوقة المركبة لدائرة RC (إشارة سالبة)"], ["z = abs(Z)", "حساب مقدار المعاوقة |Z|"], ["I = V / z", "حساب مقدار التيار (قانون أوم)"], ["phase = angle(Z) * 180 / pi", "زاوية المعاوقة بالدرجات"], ["phaseI = -phase", "زاوية التيار (عكس إشارة زاوية المعاوقة)"]]}, {"ws": 3, "pno": 7, "num": "W3 - P7", "title": "Series RLC Circuit", "title_ar": "دائرة RLC على التوالي", "prompt": "R = 7 Ω, L = 150 mH, C = 80 μF, V = 240 V, f = 50 Hz. Calculate XL, XC, total impedance, current magnitude, and phase angle.", "prompt_ar": "دائرة RLC على التوالي: R=7Ω و L=150mH و C=80µF والجهد 240V والتردد 50Hz. احسب XL و Xc و Z والتيار وزاوية الطور.", "out": "XL = 47.1239\nXc = 39.7887\nZ = 7.0000 + 7.3352i\nz = 10.1393\nI = 23.6704\nphase = 46.3393\nphaseI = -46.3393", "lines": [["clc; clear;", "تنظيف الشاشة والذاكرة"], ["V = 240; F = 50;", "تعريف الجهد والتردد"], ["R = 7; L = 150e-3; C = 80e-6;", "تعريف المقاومة والملف (بالملي) والمكثف (بالميكرو)"], ["XL = 2 * pi * F * L", "حساب المفاعلة الحثية XL"], ["Xc = 1 / (2 * pi * F * C)", "حساب المفاعلة السعوية Xc"], ["Z = R + (XL - Xc) * 1j", "حساب المعاوقة الكلية للدائرة (الفرق بين XL و Xc)"], ["z = abs(Z)", "حساب مقدار المعاوقة |Z|"], ["I = V / z", "حساب مقدار التيار"], ["phase = angle(Z) * 180 / pi", "زاوية المعاوقة بالدرجات"], ["phaseI = -phase", "زاوية التيار (عكس إشارة زاوية المعاوقة)"]]}, {"ws": 4, "pno": 1, "num": "W4 - P1", "title": "DC Motor Speed Response (Quadratic)", "title_ar": "سرعة محرك DC (دالة تربيعية)", "prompt": "Plot ω(t) = -1.2t² + 14t + 20 for t from 0 to 8 s with step 0.1 s. Add a title, axis labels, and grid.", "prompt_ar": "ارسم معادلة سرعة المحرك التربيعية في الفترة من 0 إلى 8 ثوانٍ بخطوة 0.1 مع العنوان وتسمية المحاور والشبكة.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق أي رسومات مفتوحة"], ["t = 0:0.1:8;", "إنشاء متجه الزمن من 0 إلى 8 بخطوة 0.1"], ["w = -1.2 * t.^2 + 14 * t + 20;", "حساب السرعة (انتبه للنقطة قبل الأس t.^2)"], ["plot(t, w, 'b-')", "رسم السرعة مقابل الزمن بخط أزرق متصل"], ["xlabel('Time (s)')", "تسمية المحور الأفقي بالزمن"], ["ylabel('Motor Speed (rad/s)')", "تسمية المحور الرأسي بسرعة المحرك"], ["title('DC Motor Speed Response')", "إضافة عنوان للرسم"], ["grid on", "إظهار خطوط الشبكة"]]}, {"ws": 4, "pno": 2, "num": "W4 - P2", "title": "Linear Actuator Position (Cubic)", "title_ar": "موضع المشغّل الخطي (دالة تكعيبية)", "prompt": "Plot x(t) = 0.4t³ - 3t² + 5t for t from 0 to 5 s with step 0.5 s. Add a title, axis labels, and grid.", "prompt_ar": "ارسم دالة الموضع التكعيبية من 0 إلى 5 ثوانٍ بخطوة 0.5 بخط أحمر متقطع مع دوائر، وأضف العنوان والمحاور والشبكة.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق الرسومات"], ["t = 0:0.5:5;", "إنشاء متجه الزمن من 0 إلى 5 بخطوة 0.5"], ["x = 0.4 * t.^3 - 3 * t.^2 + 5 * t;", "حساب الموضع (مع النقطة قبل الأسس t.^3 و t.^2)"], ["plot(t, x, '--ro')", "رسم المنحنى بخط متقطع (--) ولون أحمر (r) وعلامة دائرة (o)"], ["xlabel('Time (s)')", "تسمية محور X"], ["ylabel('Position (m)')", "تسمية محور Y"], ["title('Linear Actuator Position')", "إضافة عنوان الرسم"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 4, "pno": 3, "num": "W4 - P3", "title": "Capacitor Charging (Exponential)", "title_ar": "شحن المكثف (دالة أسّية)", "prompt": "Plot v(t) = 12(1 - e^(-t/2)) for t from 0 to 10 s with step 0.05 s. Add a title, axis labels, and grid.", "prompt_ar": "ارسم جهد شحن المكثف الأسّي من 0 إلى 10 ثوانٍ بخطوة 0.05 مع العنوان وتسمية المحاور والشبكة.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق الرسومات"], ["t = 0:0.05:10;", "إنشاء متجه الزمن من 0 إلى 10 بخطوة 0.05"], ["v = 12 * (1 - exp(-t/2));", "حساب الجهد باستخدام الدالة الأسّية exp()"], ["plot(t, v, 'm-')", "رسم الجهد مقابل الزمن بخط أرجواني متصل"], ["xlabel('Time (s)')", "تسمية المحور الأفقي"], ["ylabel('Capacitor Voltage (V)')", "تسمية المحور الرأسي"], ["title('Capacitor Charging Response')", "إضافة العنوان"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 4, "pno": 4, "num": "W4 - P4", "title": "Position Sensor Signal (Trigonometric)", "title_ar": "إشارة حساس الموضع (دالة جيبية)", "prompt": "Plot v(t) = 5 sin(2πt) for t from 0 to 2 s with step 0.005 s. Add a title, axis labels, and grid.", "prompt_ar": "ارسم الإشارة الجيبية 5sin(2πt) من 0 إلى 2 ثانية بخطوة 0.005 مع التنسيق الكامل.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق الرسومات"], ["t = 0:0.005:2;", "إنشاء متجه الزمن بخطوة صغيرة (0.005) لنعومة الموجة"], ["v = 5 * sin(2 * pi * t);", "حساب الإشارة الجيبية (sin لأن الزاوية بالراديان)"], ["plot(t, v, 'b-')", "رسم الإشارة بخط أزرق متصل"], ["xlabel('Time (s)')", "تسمية محور الزمن"], ["ylabel('Sensor Output (V)')", "تسمية محور الجهد"], ["title('Sinusoidal Position Sensor Signal')", "إضافة العنوان"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 4, "pno": 5, "num": "W4 - P5", "title": "Comparing Two Sensor Signals", "title_ar": "مقارنة إشارتين على نفس الشكل", "prompt": "Plot v1 = 3 sin(2πt) and v2 = 3 cos(2πt) on the same figure for t from 0 to 1 s with step 0.005 s. Add a legend, title, labels, and grid.", "prompt_ar": "ارسم الإشارتين v1 و v2 على نفس الرسم البياني من 0 إلى 1 ثانية بخطوة 0.005 مع إضافة legend.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق الرسومات"], ["t = 0:0.005:1;", "إنشاء متجه الزمن من 0 إلى 1 بخطوة 0.005"], ["v1 = 3 * sin(2 * pi * t);", "حساب إشارة الحساس الأول"], ["v2 = 3 * cos(2 * pi * t);", "حساب إشارة الحساس الثاني"], ["plot(t, v1, 'b-', t, v2, 'r--')", "رسم المنحنيين معًا داخل أمر plot واحد بنمطين مختلفين"], ["xlabel('Time (s)'); ylabel('Voltage (V)');", "تسمية المحورين X و Y"], ["title('Comparison of Two Sensor Signals')", "إضافة عنوان للمقارنة"], ["legend('v1 = 3*sin(2*pi*t)', 'v2 = 3*cos(2*pi*t)', 'Location', 'best')", "إضافة مفتاح الرسم في أفضل مكان تلقائيًا"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 4, "pno": 6, "num": "W4 - P6", "title": "Servo Motor Reference and Actual Position", "title_ar": "محرك السيرفو (المرجعي والفعلي)", "prompt": "Plot θr = 30t and θa = 30t - 4(1 - e^(-3t)) on the same figure for t from 0 to 2 s with step 0.01 s. Add a legend, title, labels, and grid.", "prompt_ar": "ارسم الموضع المرجعي والموضع الفعلي لمحرك السيرفو معًا من 0 إلى 2 ثانية بخطوة 0.01 مع مفتاح الرسم.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق الرسومات"], ["t = 0:0.01:2;", "إنشاء متجه الزمن من 0 إلى 2 بخطوة 0.01"], ["theta_r = 30 * t;", "حساب الموضع المرجعي (خطي)"], ["theta_a = 30 * t - 4 * (1 - exp(-3 * t));", "حساب الموضع الفعلي باستخدام الدالة الأسّية"], ["plot(t, theta_r, 'k--', t, theta_a, 'g-')", "رسم المرجعي بأسود متقطع (k--) والفعلي بأخضر متصل (g-)"], ["xlabel('Time (s)'); ylabel('Position (deg)');", "تسمية المحورين"], ["title('Servo Motor Position Response')", "إضافة العنوان"], ["legend('Reference Position', 'Actual Position', 'Location', 'best')", "إضافة مفتاح التوضيح"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 4, "pno": 7, "num": "W4 - P7", "title": "Motor Torque-Speed Characteristic", "title_ar": "منحنى العزم والسرعة (دالة خطية)", "prompt": "Plot T = 8 - 0.04ω for ω from 0 to 180 rad/s with step 2 rad/s. Add a title, axis labels, and grid.", "prompt_ar": "ارسم علاقة العزم بالسرعة الزاوية من 0 إلى 180 rad/s بخطوة 2 مع العنوان والمحاور والشبكة.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق الرسومات"], ["omega = 0:2:180;", "إنشاء متجه السرعة الزاوية من 0 إلى 180 بخطوة 2"], ["T = 8 - 0.04 * omega;", "حساب العزم (معادلة خطية لا تحتاج نقطة)"], ["plot(omega, T, 'r-')", "رسم العزم مقابل السرعة بخط أحمر متصل"], ["xlabel('Angular Speed (rad/s)')", "تسمية المحور الأفقي بالسرعة الزاوية"], ["ylabel('Motor Torque (N.m)')", "تسمية المحور الرأسي بالعزم"], ["title('Motor Torque-Speed Characteristic')", "إضافة العنوان"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 4, "pno": 8, "num": "W4 - P8", "title": "Plotting Experimental Data from a Table", "title_ar": "رسم بيانات تجريبية من جدول", "prompt": "Time (s): 0, 2, 4, 6, 8, 10. Temperature (°C): 22, 25, 31, 35, 34, 30. Plot temperature versus time with a title, labels, and grid.", "prompt_ar": "ارسم قراءات حساس الحرارة التجريبية من الجدول مقابل الزمن مع علامات مربعة زرقاء.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق الرسومات"], ["t = [0 2 4 6 8 10];", "إدخال قيم الزمن من الجدول كمتجه صفي"], ["Temp = [22 25 31 35 34 30];", "إدخال قيم الحرارة المقابلة كمتجه صفي بنفس الطول"], ["plot(t, Temp, '-bs')", "رسم البيانات بخط متصل (-) ولون أزرق (b) ومربعات (s)"], ["xlabel('Time (s)')", "تسمية محور الزمن"], ["ylabel('Temperature (deg C)')", "تسمية محور الحرارة"], ["title('Experimental Temperature Measurements')", "إضافة العنوان"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 4, "pno": 9, "num": "W4 - P9", "title": "Effect of Gear Ratio on Motor Speed", "title_ar": "تأثير نسبة التروس (فخ القسمة ./)", "prompt": "Plot n_out = 1200 / G for gear ratios G from 1 to 6 with step 0.25. Add a title, axis labels, and grid.", "prompt_ar": "ارسم سرعة الخرج n_out = 1200 / G لنسب تروس G من 1 إلى 6 بخطوة 0.25 (انتبه لعامل القسمة العنصرية ./).", "out": "", "lines": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق الرسومات"], ["G = 1:0.25:6;", "إنشاء متجه نسب التروس من 1 إلى 6 بخطوة 0.25"], ["nin = 1200;", "تعريف سرعة الدخل الثابتة (1200 rpm)"], ["nout = nin ./ G;", "القسمة على متجه تتطلب نقطة (./) للقسمة عنصرًا بعنصر!"], ["plot(G, nout, 'm-')", "رسم سرعة الخرج مقابل نسبة التروس بخط أرجواني"], ["xlabel('Gear Ratio')", "تسمية محور نسبة التروس"], ["ylabel('Output Speed (rpm)')", "تسمية محور سرعة الخرج"], ["title('Effect of Gear Ratio on Output Speed')", "إضافة العنوان"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 4, "pno": 10, "num": "W4 - P10", "title": "Linear and Nonlinear Actuator Models (hold on)", "title_ar": "النموذج الخطي وغير الخطي (hold on)", "prompt": "Plot x1 = 2u + 1 and x2 = 0.4u² + 1 for u = 0,1,2,3,4,5. Use hold on and hold off. Add a legend, title, labels, and grid.", "prompt_ar": "ارسم النموذج الخطي وغير الخطي على نفس الشكل باستخدام hold on و hold off للقيم u من 0 إلى 5.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الشاشة والذاكرة وإغلاق الرسومات"], ["u = 0:1:5;", "تعريف متجه قيم الدخل من 0 إلى 5 بخطوة 1"], ["x1 = 2 * u + 1;", "حساب الإزاحة للنموذج الخطي"], ["x2 = 0.4 * u.^2 + 1;", "حساب الإزاحة للنموذج غير الخطي (مع النقطة u.^2)"], ["plot(u, x1, '-bo')", "رسم النموذج الأول بخط أزرق ودوائر"], ["hold on", "تثبيت الرسم الحالي لمنع مسحه عند رسم المنحنى الثاني"], ["plot(u, x2, '--rs')", "رسم النموذج الثاني فوق الأول بخط أحمر متقطع ومربعات"], ["hold off", "إنهاء وضع التثبيت"], ["xlabel('Input Command'); ylabel('Displacement (mm)');", "تسمية المحورين"], ["title('Linear and Nonlinear Actuator Models')", "إضافة العنوان"], ["legend('Linear Model', 'Nonlinear Model', 'Location', 'best')", "إضافة مفتاح الرسم"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 5, "pno": 1, "num": "W5 - P1", "title": "Two Sensors in Subplots", "title_ar": "رسمتان منفصلتان (subplot)", "prompt": "Plot yA = 2 sin(t) and yB = cos(2t) for 0 ≤ t ≤ 8 in two separate subplots with titles, labels, and grids.", "prompt_ar": "ارسم إشارة الحساس A والحساس B في شكلين فرعيين فوق بعضهما (صفين × عمود واحد) للفترة من 0 إلى 8.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الذاكرة والشاشة وإغلاق الرسومات"], ["t = 0:0.05:8;", "إنشاء متجه الزمن من 0 إلى 8 بخطوة 0.05"], ["yA = 2 * sin(t);", "حساب إشارة الحساس الأول yA"], ["yB = cos(2 * t);", "حساب إشارة الحساس الثاني yB"], ["subplot(2, 1, 1)", "تقسيم النافذة لصفين وعمود واحد، وتفعيل الجزء العلوي (1)"], ["plot(t, yA, 'm')", "رسم الحساس الأول باللون الأرجواني"], ["title('Sensor A Output'); ylabel('Amplitude'); grid on;", "تنسيق الرسم العلوي (عنوان ومحور Y وشبكة)"], ["subplot(2, 1, 2)", "الانتقال إلى الجزء السفلي (2)"], ["plot(t, yB, 'k')", "رسم الحساس الثاني باللون الأسود (k)"], ["title('Sensor B Output'); xlabel('Time (s)'); ylabel('Amplitude'); grid on;", "تنسيق الرسم السفلي وإضافة محور الزمن X"]]}, {"ws": 5, "pno": 2, "num": "W5 - P2", "title": "Drawing a Regular Octagon (fill & text)", "title_ar": "مثمّن منتظم ملوّن مع نص (fill & text)", "prompt": "Use t from 0 to 2π in steps of 2π/8, x = cos(t), y = sin(t). Plot the octagon in red and add the text OCTAGON at (-0.25, 0).", "prompt_ar": "ولّد 8 زوايا متساوية حول الدائرة وارسم مثمّنًا ممتلئًا باللون الأحمر مع كتابة كلمة OCTAGON في المنتصف وتوحيد المحاور.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الذاكرة والشاشة وإغلاق الرسومات"], ["t = 0:2*pi/8:2*pi;", "إنشاء 8 أقسام متساوية حول الدائرة الكاملة (2π)"], ["x = cos(t);  y = sin(t);", "حساب إحداثيات رؤوس المثمّن على دائرة الوحدة"], ["fill(x, y, 'r')", "رسم المضلع المغلق وتعبئته باللون الأحمر"], ["text(-0.25, 0, 'OCTAGON')", "إضافة النص 'OCTAGON' عند الإحداثي (-0.25, 0)"], ["title('Regular Octagon: Robot Safety Enclosure')", "إضافة عنوان الشكل"], ["xlabel('X'); ylabel('Y');", "تسمية المحورين X و Y"], ["axis equal", "توحيد مقياس المحورين ليظهر الشكل منتظمًا غير ممطوط"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 5, "pno": 3, "num": "W5 - P3", "title": "Plotting an Epicycloid (Parametric Curve)", "title_ar": "منحنى بارامتري (Epicycloid)", "prompt": "Plot x = 4cos(t) - cos(4t), y = 4sin(t) - sin(4t) for 0 ≤ t ≤ 2π. Use a clear line width, a title, and axis labels.", "prompt_ar": "ارسم المنحنى البارامتري حيث x و y كلاهما دالة في الزاوية t من 0 إلى 2π بسُمك خط واضح.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الذاكرة والشاشة وإغلاق الرسومات"], ["t = 0:0.001:2*pi;", "إنشاء متجه t بخطوة دقيقة جدًا (0.001) لنعومة المنحنى"], ["x = 4 * cos(t) - cos(4 * t);", "حساب الإحداثي X بدلالة t"], ["y = 4 * sin(t) - sin(4 * t);", "حساب الإحداثي Y بدلالة t"], ["plot(x, y, 'b', 'LineWidth', 1.5)", "رسم X مقابل Y باللون الأزرق وبسُمك خط واضح (1.5)"], ["title('Epicycloid Curve')", "إضافة عنوان المنحنى"], ["xlabel('X Coordinate'); ylabel('Y Coordinate');", "تسمية المحورين"], ["grid on", "تفعيل الشبكة"]]}, {"ws": 5, "pno": 4, "num": "W5 - P4", "title": "3-D Helical Sensor Path (plot3)", "title_ar": "المسار الحلزوني ثلاثي الأبعاد (plot3)", "prompt": "Using plot3, plot x = cos(t), y = sin(t), z = t/(2π) for 0 ≤ t ≤ 6π. Label X, Y, Z, add a title and grid.", "prompt_ar": "ارسم مسار الحساس الحلزوني ثلاثي الأبعاد لثلاث لفات (حتى 6π) باستخدام plot3 مع تسمية المحاور الثلاثة.", "out": "", "lines": [["clc; clear; close all;", "تنظيف الذاكرة والشاشة وإغلاق الرسومات"], ["t = 0:0.01:6*pi;", "إنشاء متجه t من 0 إلى 6π (3 لفات كاملة)"], ["x = cos(t);", "حساب الإحداثي X (حركة دائرية)"], ["y = sin(t);", "حساب الإحداثي Y (حركة دائرية)"], ["z = t / (2 * pi);", "حساب الإحداثي Z (الارتفاع التدريجي للأعلى)"], ["plot3(x, y, z, 'r')", "رسم المسار في الفضاء ثلاثي الأبعاد باللون الأحمر"], ["title('3-D Helical Sensor Path')", "إضافة العنوان"], ["xlabel('X'); ylabel('Y'); zlabel('Z');", "تسمية المحاور الثلاثة X و Y و Z"], ["grid on", "تفعيل الشبكة ثلاثية الأبعاد"]]}];
+
+let trWs = 0; // 0=all, 3, 4, 5
+let slWs = 0;
+let slAllAr = false;
+const revealed = {};
+const trLangAr = {};
+const slLangAr = {};
+let mastered = {};
+try { mastered = JSON.parse(localStorage.getItem('matlab_ws_mastered_v3') || '{}'); } catch(e){}
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function copyText(btn, text){
+  navigator.clipboard?.writeText(text).then(() => {
+    const old = btn.textContent;
+    btn.textContent = '✔ نُسخ';
+    setTimeout(() => btn.textContent = old, 1100);
+  });
+}
+
+function saveMastery(){
+  try { localStorage.setItem('matlab_ws_mastered_v3', JSON.stringify(mastered)); } catch(e){}
+  const cnt = Object.values(mastered).filter(Boolean).length;
+  $('progStat').textContent = `✅ تم حفظ: ${cnt} / ${PROBLEMS.length} مسألة`;
+}
+
+function resetMastery(){
+  mastered = {};
+  saveMastery();
+  renderProblems();
+}
+
+function switchTab(name, btn){
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  ['bc','cs','tr','sl'].forEach(t => $('tab-'+t).classList.toggle('hide', t !== name));
+}
+
+function renderBasicCodes(){
+  const q = ($('bcSearch')?.value || '').trim().toLowerCase();
+  const html = BASIC_CODES.map(group => {
+    const items = group.items.filter(([cmd, desc, ex]) =>
+      !q || cmd.toLowerCase().includes(q) || desc.toLowerCase().includes(q) || ex.toLowerCase().includes(q) || group.cat.toLowerCase().includes(q)
+    );
+    if(!items.length) return '';
+    return `
+      <div class="card">
+        <div class="chead">
+          <div class="badges">
+            <span class="num">${esc(group.cat)}</span>
+            <span class="tag">${esc(group.tag)}</span>
+          </div>
+          <span style="font-size:12px;color:var(--mu)">${items.length} أوامر</span>
+        </div>
+        <div class="bc-list">
+          ${items.map(([cmd, desc, ex]) => `
+            <div class="bc-row">
+              <div class="bc-cmd">${esc(cmd)}</div>
+              <div class="bc-desc">${esc(desc)}</div>
+              <div class="bc-ex">${esc(ex)}</div>
+              <button class="sbtn" onclick="copyText(this, ${JSON.stringify(ex).replace(/"/g,'&quot;')})">نسخ</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+  $('bcList').innerHTML = html || '<div class="card" style="text-align:center;color:var(--mu)">لا توجد نتائج مطابقة للبحث.</div>';
+}
+
+function renderCheatSheets(){
+  $('tab-cs').innerHTML = CHEATSHEETS.map(c => {
+    const fullTemplate = c.code.map(x => x[0]).join('\n');
+    return `
+      <div class="card">
+        <div class="chead">
+          <div class="badges">
+            <span class="num">${esc(c.num)}</span>
+            <span class="tag">${esc(c.tag)}</span>
+          </div>
+          <button class="sbtn" onclick="copyText(this, ${JSON.stringify(fullTemplate).replace(/"/g,'&quot;')})">📋 نسخ القالب</button>
+        </div>
+        <div class="ctitle">${esc(c.title)}</div>
+        <div class="cdesc">${esc(c.desc)}</div>
+        <div class="cs-list">
+          ${c.code.map(([code, hint]) => `
+            <div class="cs-row">
+              <div class="cs-code">${esc(code)}</div>
+              <div class="cs-hint">💡 ${esc(hint)}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="traps">
+          <h4>⚠️ انتبه لفخاخ الامتحان هنا:</h4>
+          <ul>${c.traps.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function makePills(elId, activeVal, fnName){
+  const filters = [
+    [0, `الكل (${PROBLEMS.length})`],
+    [3, `شيت 3 (${PROBLEMS.filter(p=>p.ws===3).length})`],
+    [4, `شيت 4 (${PROBLEMS.filter(p=>p.ws===4).length})`],
+    [5, `شيت 5 (${PROBLEMS.filter(p=>p.ws===5).length})`]
+  ];
+  $(elId).innerHTML = filters.map(([val, label]) =>
+    `<button class="pill ${activeVal===val?'on':''}" onclick="${fnName}(${val})">${label}</button>`
+  ).join('');
+}
+
+function setTrWs(val){ trWs = val; makePills('trPills', trWs, 'setTrWs'); renderProblems(); }
+function setSlWs(val){ slWs = val; makePills('slPills', slWs, 'setSlWs'); renderSolved(); }
+
+function toggleLine(pIdx, lIdx){
+  const key = `${pIdx}-${lIdx}`;
+  revealed[key] = !revealed[key];
+  updateLineDom(pIdx, lIdx);
+}
+
+function updateLineDom(pIdx, lIdx){
+  const key = `${pIdx}-${lIdx}`;
+  const isOpen = !!revealed[key];
+  const row = $(`row-${key}`);
+  const box = $(`code-${key}`);
+  const btn = $(`btn-${key}`);
+  if(!row) return;
+  row.classList.toggle('shown', isOpen);
+  box.innerHTML = isOpen
+    ? `<span class="lcode-text">${esc(PROBLEMS[pIdx].lines[lIdx][0])}</span>`
+    : `<span class="lcode-hidden">🔒 السطر مخفي — حاول تذكّره من التلميح</span>`;
+  btn.textContent = isOpen ? 'إخفاء' : `إظهار السطر ${lIdx+1}`;
+  btn.classList.toggle('is-open', isOpen);
+}
+
+function toggleCard(pIdx, show){
+  PROBLEMS[pIdx].lines.forEach((_, lIdx) => {
+    revealed[`${pIdx}-${lIdx}`] = show;
+    updateLineDom(pIdx, lIdx);
+  });
+}
+
+function revealNextLine(pIdx){
+  const lines = PROBLEMS[pIdx].lines;
+  for(let i=0; i<lines.length; i++){
+    const key = `${pIdx}-${i}`;
+    if(!revealed[key]){
+      revealed[key] = true;
+      updateLineDom(pIdx, i);
+      return;
+    }
+  }
+}
+
+function toggleAllGlobal(show){
+  PROBLEMS.forEach((p, pIdx) => {
+    if(trWs !== 0 && p.ws !== trWs) return;
+    toggleCard(pIdx, show);
+  });
+}
+
+function toggleMastered(pIdx){
+  mastered[pIdx] = !mastered[pIdx];
+  saveMastery();
+  const card = $(`card-${pIdx}`);
+  const btn = $(`mbtn-${pIdx}`);
+  if(card) card.classList.toggle('mastered', !!mastered[pIdx]);
+  if(btn){
+    btn.classList.toggle('done', !!mastered[pIdx]);
+    btn.textContent = mastered[pIdx] ? '✅ تم الحفظ' : '☐ علّم كمحفوظة';
+  }
+}
+
+function toggleTrLang(pIdx){
+  trLangAr[pIdx] = !trLangAr[pIdx];
+  const en = $(`tr-en-${pIdx}`), ar = $(`tr-ar-${pIdx}`), btn = $(`tr-lbtn-${pIdx}`);
+  if(en && ar && btn){
+    en.classList.toggle('hide', !!trLangAr[pIdx]);
+    ar.classList.toggle('hide', !trLangAr[pIdx]);
+    btn.textContent = trLangAr[pIdx] ? '🌐 English' : '🌐 ترجمة للعربي';
+  }
+}
+
+function toggleSlLang(pIdx){
+  slLangAr[pIdx] = !slLangAr[pIdx];
+  const en = $(`sl-en-${pIdx}`), ar = $(`sl-ar-${pIdx}`), btn = $(`sl-lbtn-${pIdx}`);
+  if(en && ar && btn){
+    en.classList.toggle('hide', !!slLangAr[pIdx]);
+    ar.classList.toggle('hide', !slLangAr[pIdx]);
+    btn.textContent = slLangAr[pIdx] ? '🌐 English' : '🌐 ترجمة للعربي';
+  }
+}
+
+function toggleAllSolvedLang(){
+  slAllAr = !slAllAr;
+  PROBLEMS.forEach((_, idx) => slLangAr[idx] = slAllAr);
+  $('slLangAll').textContent = slAllAr ? '🌐 عرض كل الأسئلة بالإنجليزي' : '🌐 ترجمة كل الأسئلة للعربي';
+  renderSolved();
+}
+
+function renderProblems(){
+  const html = PROBLEMS.map((p, pIdx) => {
+    if(trWs !== 0 && p.ws !== trWs) return '';
+    const isM = !!mastered[pIdx];
+    const isAr = !!trLangAr[pIdx];
+    return `
+      <div class="card ${isM?'mastered':''}" id="card-${pIdx}">
+        <div class="chead">
+          <div class="badges">
+            <span class="num">${esc(p.num)}</span>
+            <span class="tag">${esc(p.title_ar)}</span>
+          </div>
+          <div class="gbtns">
+            <button class="sbtn" id="tr-lbtn-${pIdx}" onclick="toggleTrLang(${pIdx})">${isAr ? '🌐 English' : '🌐 ترجمة للعربي'}</button>
+            <button class="sbtn ${isM?'done':''}" id="mbtn-${pIdx}" onclick="toggleMastered(${pIdx})">${isM ? '✅ تم الحفظ' : '☐ علّم كمحفوظة'}</button>
+          </div>
+        </div>
+
+        <div class="qbox ${isAr?'hide':''}" id="tr-en-${pIdx}" dir="ltr">
+          <h3>Problem ${p.pno}: ${esc(p.title)}</h3>
+          <p>${esc(p.prompt)}</p>
+        </div>
+        <div class="qbox ${isAr?'':'hide'}" id="tr-ar-${pIdx}">
+          <h3>مسألة ${p.pno}: ${esc(p.title_ar)}</h3>
+          <p>${esc(p.prompt_ar)}</p>
+        </div>
+
+        <div class="lines">
+          ${p.lines.map(([code, hint], lIdx) => {
+            const key = `${pIdx}-${lIdx}`;
+            const isOpen = !!revealed[key];
+            return `
+              <div class="lrow ${isOpen?'shown':''}" id="row-${key}">
+                <div class="lnum">${lIdx+1}</div>
+                <div class="lhint">💡 ${esc(hint)}</div>
+                <div class="lcode-box" id="code-${key}">
+                  ${isOpen
+                    ? `<span class="lcode-text">${esc(code)}</span>`
+                    : `<span class="lcode-hidden">🔒 السطر مخفي — حاول تذكّره من التلميح</span>`}
+                </div>
+                <button class="rbtn ${isOpen?'is-open':''}" id="btn-${key}" onclick="toggleLine(${pIdx},${lIdx})">
+                  ${isOpen ? 'إخفاء' : `إظهار السطر ${lIdx+1}`}
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="card-foot">
+          <div class="gbtns">
+            <button class="sbtn" onclick="revealNextLine(${pIdx})">⬇ إظهار السطر التالي</button>
+            <button class="sbtn" onclick="toggleCard(${pIdx}, true)">👁️ إظهار الكل</button>
+            <button class="sbtn" onclick="toggleCard(${pIdx}, false)">🙈 إخفاء الكل</button>
+          </div>
+          <span style="font-size:12px;color:var(--mu)">${p.lines.length} أسطر</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+  $('probList').innerHTML = html;
+}
+
+function renderSolved(){
+  let lastWs = 0;
+  const html = PROBLEMS.map((p, pIdx) => {
+    if(slWs !== 0 && p.ws !== slWs) return '';
+    const head = (slWs === 0 && p.ws !== lastWs) ? `<div class="sec-h">شيت ${p.ws} (Worksheet ${p.ws})</div>` : '';
+    lastWs = p.ws;
+    const isAr = !!slLangAr[pIdx];
+    const fullCode = p.lines.map(x => x[0]).join('\n');
+    return head + `
+      <div class="card">
+        <div class="chead">
+          <div class="badges">
+            <span class="num">${esc(p.num)}</span>
+            <span class="tag">${esc(p.title_ar)}</span>
+          </div>
+          <div class="gbtns">
+            <button class="sbtn" id="sl-lbtn-${pIdx}" onclick="toggleSlLang(${pIdx})">${isAr ? '🌐 English' : '🌐 ترجمة للعربي'}</button>
+            <button class="sbtn" onclick="copyText(this, ${JSON.stringify(fullCode).replace(/"/g,'&quot;')})">📋 نسخ الكود</button>
+          </div>
+        </div>
+
+        <div class="qbox ${isAr?'hide':''}" id="sl-en-${pIdx}" dir="ltr">
+          <h3>Problem ${p.pno}: ${esc(p.title)}</h3>
+          <p>${esc(p.prompt)}</p>
+        </div>
+        <div class="qbox ${isAr?'':'hide'}" id="sl-ar-${pIdx}">
+          <h3>مسألة ${p.pno}: ${esc(p.title_ar)}</h3>
+          <p>${esc(p.prompt_ar)}</p>
+        </div>
+
+        <pre class="full-code">${esc(fullCode)}</pre>
+        ${p.out ? `<div class="out-label">▶ الناتج (MATLAB Output):</div><pre class="out-box">${esc(p.out)}</pre>` : ''}
+      </div>
+    `;
+  }).join('');
+  $('solvedList').innerHTML = html;
+}
+
+renderBasicCodes();
+renderCheatSheets();
+makePills('trPills', trWs, 'setTrWs');
+makePills('slPills', slWs, 'setSlWs');
+renderProblems();
+renderSolved();
+saveMastery();
+</script>
+</body>
+</html>
